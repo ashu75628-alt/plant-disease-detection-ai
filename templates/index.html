@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>AI Plant Disease Detection</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🌿 AI Plant Disease Detection</h1>
+
+<form method="POST" enctype="multipart/form-data">
+
+<input type="file" name="file" required>
+
+<button type="submit">Predict</button>
+
+</form>
+
+{% if img_path %}
+
+<img src="{{ img_path }}" class="preview">
+
+{% endif %}
+
+{% if prediction %}
+
+<h2>Disease: {{ prediction }}</h2>
+
+<h3>Confidence: {{ confidence }}%</h3>
+
+<div class="bar">
+<div class="progress" style="width: {{ confidence }}%"></div>
+</div>
+
+<h3>Treatment:</h3>
+
+<p>{{ treatment }}</p>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>
